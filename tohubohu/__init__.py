@@ -2,7 +2,7 @@
 Version and aliases
 
 """
-__version__ = '0.1.4'
+__version__ = '0.1.5'
 
 __all__ = [
     'nest',
@@ -24,6 +24,8 @@ __all__ = [
     'gali',
     'hsvd',
     'fft',
+    'shannon_entropy',
+    'wiener_entropy',
     'hurst',
     'hexp',
     'fli',
@@ -73,6 +75,8 @@ from tohubohu.gali import gali
 from tohubohu.hsvd import hsvd
 
 from tohubohu.fft import fft
+from tohubohu.fft import shannon_entropy
+from tohubohu.fft import wiener_entropy
 
 from tohubohu.hurst import hurst
 from tohubohu.hurst import hexp
