@@ -3,7 +3,7 @@ F-FFT
 -----
 
 FFT spectral entropy indicator factory.
-Predefined are Shannon entropy (spectral broadness) and Wiener entropy (spectral flatness)
+Predefined are Shannon entropy (spectral broadness), Wiener entropy (spectral flatness) and Renyi entropy
 
 """
 from typing import Optional
@@ -56,6 +56,34 @@ def wiener_entropy(values:Array) -> Array:
 
     """
     return jax.numpy.exp(jax.numpy.mean(jax.numpy.log(values)) - jax.numpy.log(jax.numpy.mean(values)))
+
+
+def renyi_entropy(values:Array, *, order:float=2.0, normalize:bool=True) -> Array:
+    """
+    Compute Renyi entropy of spectral powers
+
+    Parameters
+    ----------
+    values: Array
+        nonnegative spectral powers with a positive sum
+    order: float, default=2.0
+        positive finite entropy order; order=1 uses Shannon entropy
+    normalize: bool, default=True
+        divide by log2(nbins)
+
+    Returns
+    -------
+    Array
+        entropy, in bits when normalize=False
+
+    """
+    if order == 1.0:
+        return shannon_entropy(values, normalize=normalize)
+    values = values/jax.numpy.sum(values)
+    entropy = jax.numpy.log2(jax.numpy.sum(values**order))/(1.0 - order)
+    if normalize:
+        return entropy/jax.numpy.log2(values.size)
+    return entropy
 
 
 def fft_entropy(sequence:Array,
