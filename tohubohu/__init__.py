@@ -27,6 +27,8 @@ __all__ = [
     'shannon_entropy',
     'wiener_entropy',
     'renyi_entropy',
+    'harmonic',
+    'harmonics',
     'hurst',
     'hexp',
     'fli',
@@ -79,6 +81,9 @@ from tohubohu.fft import fft
 from tohubohu.fft import shannon_entropy
 from tohubohu.fft import wiener_entropy
 from tohubohu.fft import renyi_entropy
+
+from tohubohu.harmonic import harmonic
+from tohubohu.harmonic import harmonics
 
 from tohubohu.hurst import hurst
 from tohubohu.hurst import hexp
