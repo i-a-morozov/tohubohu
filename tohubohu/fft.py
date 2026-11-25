@@ -89,6 +89,7 @@ def renyi_entropy(values:Array, *, order:float=2.0, normalize:bool=True) -> Arra
 def fft_entropy(sequence:Array,
                 weights:Optional[Callable[[int], Array]]=None, *,
                 entropy:Optional[Callable[[Array], Array]]=None,
+                length:Optional[int]=None,
                 standardize:bool=True,
                 background:float=1.0E-16,
                 power:float=2.0,
@@ -105,8 +106,9 @@ def fft_entropy(sequence:Array,
     weights: Optional[Callable[[int], Array]], default=None
         window function
     entropy: Optional[Callable[[Array], Array]], default=None
-        function called as entropy(spectral_powers); None selects Shannon
-        entropy. Bind entropy options with functools.partial.
+        entropy function
+    length: Optional[int], default=None
+        pad sequence with zeros to obtain the specified value 
     standardize: bool, default=True
         standardize each prefix independently before applying the window
     background: float, default=1.0E-16
@@ -119,13 +121,6 @@ def fft_entropy(sequence:Array,
         first prefix length (at least 2), required when accumulate=True
     step: Optional[int]
         positive prefix length increment, required when accumulate=True
-
-    Notes
-    -----
-    Accumulation uses lengths ``range(start, len(sequence) + 1, step)``.
-    The final length is included only if it lies on this grid. The window is
-    generated separately for each prefix with ``weights(length)``.
-    Under jit, weights, entropy, accumulate, start and step must be static.
 
     Returns
     -------
@@ -140,7 +135,7 @@ def fft_entropy(sequence:Array,
             sequence = (sequence - jax.numpy.mean(sequence))/jax.numpy.std(sequence)
         if weights is not None:
             sequence = weights(len(sequence))*sequence
-        values = jax.numpy.abs(jax.numpy.fft.rfft(sequence))
+        values = jax.numpy.abs(jax.numpy.fft.rfft(sequence, n=length))
         values = background + values**power
         return entropy(values)
     if not accumulate:
@@ -154,6 +149,7 @@ def fft(n:int,
         observable:Callable[..., Array], *,
         weights:Optional[Callable[[int], Array]]=None,
         entropy:Optional[Callable[[Array], Array]]=None,
+        length:Optional[int]=None,
         standardize:bool=True,
         background:float=1.0E-16,
         power:float=2.0,
@@ -176,6 +172,8 @@ def fft(n:int,
         window function
     entropy: Callable[[Array], Array], default=shannon_entropy
         entropy function
+    length: Optional[int], default=None
+        pad sequence with zeros to obtain the specified value 
     standardize: bool, default=True
         standardize each signal prefix independently
     background: float, default=1.0E-16
@@ -206,6 +204,7 @@ def fft(n:int,
         return fft_entropy(sequence,
                            weights,
                            entropy=entropy,
+                           length=length,
                            standardize=standardize,
                            background=background,
                            power=power,
