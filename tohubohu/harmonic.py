@@ -77,6 +77,32 @@ def parameters(frequency:Array,
     return c, s
 
 
+def frequencies(orbit:Array,
+                weights:Optional[Callable[[int], Array]]=None) -> Array:
+    """
+    Estimate fundamental frequencies from weighted phase advances
+
+    Parameters
+    ----------
+    orbit: Array
+        (q_1, q_2, ..., p_1, p_2, ...)
+    weights: Optional[Callable[[int], Array]], default=None
+        window generator
+
+    Returns
+    -------
+    Array
+
+    """
+    q, p = jax.numpy.split(orbit, 1 + 1, axis=1)
+    phase = jax.numpy.arctan2(q, p)
+    advances = jax.numpy.diff(phase, axis=0) % (2.0*jax.numpy.pi)
+    window = (jax.numpy.ones(len(orbit) - 1, dtype=orbit.dtype)
+              if weights is None else weights(len(orbit) - 1))
+    basis = jax.numpy.sum(window[:, None]*advances, axis=0)
+    return basis/(2.0*jax.numpy.pi*jax.numpy.sum(window))
+
+
 def spectrum(orbit:Array,
              observable:Callable[[Array], Array],
              table:Array, *,
@@ -107,13 +133,8 @@ def spectrum(orbit:Array,
 
 
     """
-    q, p = jax.numpy.split(orbit, 1 + 1, axis=1)
-    phase = jax.numpy.arctan2(q, p)
-    advances = jax.numpy.diff(phase, axis=0) % (2.0*jax.numpy.pi)
-    weights = (jax.numpy.ones(len(orbit) - 1, dtype=orbit.dtype) if frequency_weights is None else frequency_weights(len(orbit) - 1))
-    basis = jax.numpy.sum(weights[:, None]*advances, axis=0)
-    basis = basis/(2.0*jax.numpy.pi*jax.numpy.sum(weights))
-    frequencies = (jax.numpy.asarray(table) @ basis + 0.5) % 1.0 - 0.5
+    basis = frequencies(orbit, weights=frequency_weights)
+    harmonics = (jax.numpy.asarray(table) @ basis + 0.5) % 1.0 - 0.5
     sequence = observable(orbit)
     if standardize:
         sequence = (sequence - jax.numpy.mean(sequence))/jax.numpy.std(sequence)
@@ -121,8 +142,8 @@ def spectrum(orbit:Array,
     def scan_body(carry: None, frequency: Array) -> tuple[None, Array]:
         c, s = parameters(frequency, sequence, weights)
         return carry, jax.numpy.stack([c, s])
-    _, coefficients = jax.lax.scan(scan_body, None, frequencies)
-    return basis, frequencies, coefficients
+    _, coefficients = jax.lax.scan(scan_body, None, harmonics)
+    return basis, harmonics, coefficients
 
 
 def indicator(orbit:Array,
