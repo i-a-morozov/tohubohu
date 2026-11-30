@@ -23,7 +23,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="&lt;no title&gt;" href="../modules/utils.html" />
+    <link rel="next" title="Example-24: Noise" href="example-24.html" />
     <link rel="prev" title="Example-23: FFT spectral entropy" href="example-22.html" /> 
 </head>
 
@@ -72,6 +72,11 @@
 <li class="toctree-l1"><a class="reference internal" href="example-21.html">Example-22: Unstable initials coloring</a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-22.html">Example-23: FFT spectral entropy</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Example-24: Hurst exponent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-24.html">Example-24: Noise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-25.html">Example-26: FFT entropy comparison</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-26.html">Example-27: Accumulated FFT entropy in 2D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-27.html">Example-27: Harmonic spectra and entropy in 4D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-28.html">Example-28: FFT and harmonic entropy in the 2D and 4D Hénon map</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API:</span></p>
 <ul>
@@ -118,7 +123,9 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
@@ -126,7 +133,9 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="n">jax</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="s2">"jax_enable_x64"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-<span class="n">jax</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="s2">"jax_default_device"</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">devices</span><span class="p">(</span><span class="s2">"cpu"</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+
+<span class="n">device</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">devices</span><span class="p">(</span><span class="s1">'gpu'</span><span class="p">)</span>
+<span class="n">jax</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="s1">'jax_default_device'</span><span class="p">,</span> <span class="n">device</span><span class="p">)</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu</span><span class="w"> </span><span class="kn">import</span> <span class="n">cosine</span><span class="p">,</span> <span class="n">fft</span><span class="p">,</span> <span class="n">hurst</span><span class="p">,</span> <span class="n">hexp</span><span class="p">,</span> <span class="n">nest_list</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu.fft</span><span class="w"> </span><span class="kn">import</span> <span class="n">fft_entropy</span>
@@ -138,6 +147,7 @@
 
 <span class="n">cmap</span> <span class="o">=</span> <span class="n">colormaps</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s1">'turbo'</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">cmap</span><span class="o">.</span><span class="n">set_bad</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">'lightgray'</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu.fft</span><span class="w"> </span><span class="kn">import</span> <span class="n">shannon_entropy</span>
 </pre></div>
 </div>
 </div>
@@ -220,7 +230,6 @@ Hurst (factory) : 0.475703
     <span class="n">qx</span><span class="p">,</span> <span class="n">qy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s1">'xy'</span><span class="p">)</span>
     <span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">qx</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">qy</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="o">*</span><span class="n">n</span><span class="p">,</span> <span class="mf">1e-12</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="o">*</span><span class="n">n</span><span class="p">,</span> <span class="mf">1e-12</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="n">k</span> <span class="o">=</span> <span class="n">parameters</span><span class="p">()</span>
-    <span class="n">weights</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">cosine</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">lengths</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="n">carry</span><span class="p">,</span> <span class="n">_</span><span class="p">):</span>
             <span class="n">state</span><span class="p">,</span> <span class="n">alive</span> <span class="o">=</span> <span class="n">carry</span>
@@ -230,7 +239,7 @@ Hurst (factory) : 0.475703
             <span class="k">return</span> <span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">alive</span><span class="p">),</span> <span class="n">state</span>
         <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">survived</span><span class="p">),</span> <span class="n">orbit</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">lax</span><span class="o">.</span><span class="n">scan</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="kc">True</span><span class="p">)),</span> <span class="kc">None</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">1024</span><span class="p">)</span>
         <span class="n">sequence</span> <span class="o">=</span> <span class="n">observable</span><span class="p">(</span><span class="n">orbit</span><span class="p">)</span>
-        <span class="n">entropies</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">fft_entropy</span><span class="p">(</span><span class="n">sequence</span><span class="p">[:</span><span class="n">t</span><span class="p">],</span> <span class="n">w</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">lengths</span><span class="p">,</span> <span class="n">weights</span><span class="p">)])</span>
+        <span class="n">entropies</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">fft_entropy</span><span class="p">(</span><span class="n">sequence</span><span class="p">[:</span><span class="n">t</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">partial</span><span class="p">(</span><span class="n">cosine</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">entropy</span><span class="o">=</span><span class="n">partial</span><span class="p">(</span><span class="n">shannon_entropy</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">background</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">lengths</span><span class="p">])</span>
         <span class="k">if</span> <span class="n">include_hurst</span><span class="p">:</span>
             <span class="n">exponents</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">hexp</span><span class="p">(</span><span class="n">sequence</span><span class="p">[:</span><span class="n">t</span><span class="p">])</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">lengths</span><span class="p">])</span>
             <span class="k">return</span> <span class="n">survived</span><span class="p">,</span> <span class="n">entropies</span><span class="p">,</span> <span class="n">exponents</span>
@@ -282,18 +291,18 @@ Hurst (factory) : 0.475703
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Grid: 1001 x 1001; survived 1024 turns: 746,631; common finite sample: 746,631
+Grid: 1001 x 1001; survived 1024 turns: 746,719; common finite sample: 746,719
 indicator    N       mean        std        p05     median        p95
-fft         64    0.68771    0.07873    0.54152    0.70125    0.80761
-fft        128    0.60490    0.08553    0.45733    0.60326    0.75800
-fft        256    0.54247    0.09889    0.39442    0.52909    0.74423
-fft        512    0.49776    0.11590    0.34649    0.46993    0.75039
-fft       1024    0.46599    0.13455    0.30806    0.42304    0.75556
-hurst       64    0.42101    0.21307    0.17600    0.36902    0.85272
-hurst      128    0.39541    0.19685    0.13690    0.36528    0.77054
-hurst      256    0.39175    0.20653    0.11937    0.35546    0.78511
-hurst      512    0.39197    0.23090    0.09733    0.34128    0.82589
-hurst     1024    0.39605    0.25872    0.09050    0.32113    0.87709
+fft         64    0.68772    0.07874    0.54153    0.70126    0.80773
+fft        128    0.60489    0.08546    0.45733    0.60328    0.75757
+fft        256    0.54250    0.09890    0.39442    0.52910    0.74431
+fft        512    0.49779    0.11592    0.34649    0.46995    0.75023
+fft       1024    0.46601    0.13453    0.30808    0.42306    0.75559
+hurst       64    0.42106    0.21308    0.17597    0.36912    0.85266
+hurst      128    0.39544    0.19683    0.13690    0.36531    0.77022
+hurst      256    0.39180    0.20654    0.11938    0.35550    0.78507
+hurst      512    0.39204    0.23097    0.09734    0.34132    0.82597
+hurst     1024    0.39615    0.25883    0.09050    0.32117    0.87754
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
@@ -439,14 +448,6 @@ hurst     1024    0.39605    0.25872    0.09050    0.32113    0.87709
 </pre></div>
 </div>
 </div>
-<div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
-</pre></div>
-</div>
-</div>
 </section>
 
 
@@ -454,7 +455,7 @@ hurst     1024    0.39605    0.25872    0.09050    0.32113    0.87709
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="example-22.html" class="btn btn-neutral float-left" title="Example-23: FFT spectral entropy" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../modules/utils.html" class="btn btn-neutral float-right" title="&lt;no title&gt;" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="example-24.html" class="btn btn-neutral float-right" title="Example-24: Noise" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

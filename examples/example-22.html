@@ -72,6 +72,11 @@
 <li class="toctree-l1"><a class="reference internal" href="example-21.html">Example-22: Unstable initials coloring</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Example-23: FFT spectral entropy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-23.html">Example-24: Hurst exponent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-24.html">Example-24: Noise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-25.html">Example-26: FFT entropy comparison</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-26.html">Example-27: Accumulated FFT entropy in 2D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-27.html">Example-27: Harmonic spectra and entropy in 4D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-28.html">Example-28: FFT and harmonic entropy in the 2D and 4D Hénon map</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API:</span></p>
 <ul>
@@ -122,7 +127,7 @@
 <span class="c1"># The mapping, observable, initial grid, iteration count and plotting follow the SVD entropy example</span>
 <span class="c1"># Instead of a Hankel matrix and its singular values, the indicator uses the one-sided FFT power spectrum</span>
 <span class="c1"># The time series is standardized and multiplied by a cosine window before the FFT</span>
-<span class="c1"># The Shannon entropy of the normalized spectral power is divided by log2(number of frequency bins)</span>
+<span class="c1"># The Shannon entropy of the normalized spectral power is divided by log2(nbins)</span>
 </pre></div>
 </div>
 </div>
@@ -130,7 +135,9 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">jax</span><span class="w"> </span><span class="kn">import</span> <span class="n">vmap</span>
@@ -147,6 +154,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">forward4D</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu</span><span class="w"> </span><span class="kn">import</span> <span class="n">cosine</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu</span><span class="w"> </span><span class="kn">import</span> <span class="n">fft</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu.fft</span><span class="w"> </span><span class="kn">import</span> <span class="n">shannon_entropy</span>
 </pre></div>
 </div>
 </div>
@@ -156,7 +164,7 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set data type</span>
 
-<span class="n">jax</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="s2">"jax_enable_x64"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+<span class="n">jax</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="s2">"jax_enable_x64"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -166,7 +174,7 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set device</span>
 
-<span class="n">device</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">devices</span><span class="p">(</span><span class="s1">'cpu'</span><span class="p">)</span>
+<span class="n">device</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">devices</span><span class="p">(</span><span class="s1">'gpu'</span><span class="p">)</span>
 <span class="n">jax</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="s1">'jax_default_device'</span><span class="p">,</span> <span class="n">device</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -176,6 +184,7 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">observable</span><span class="p">(</span><span class="n">orbit</span><span class="p">):</span>
+
     <span class="n">qx</span><span class="p">,</span> <span class="n">qy</span><span class="p">,</span> <span class="n">px</span><span class="p">,</span> <span class="n">py</span> <span class="o">=</span> <span class="n">orbit</span><span class="o">.</span><span class="n">T</span>
 
     <span class="n">mqx</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">numpy</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">qx</span><span class="p">)</span>
@@ -211,9 +220,9 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Construct the window for 4096 iterations, as in the SVD entropy example</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use 4096 iterations</span>
 
-<span class="n">weights</span> <span class="o">=</span> <span class="n">cosine</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">length</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">12</span>
 </pre></div>
 </div>
 </div>
@@ -226,7 +235,7 @@
 <span class="c1"># Construct indicator</span>
 
 <span class="n">x</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
-<span class="n">fn</span> <span class="o">=</span> <span class="n">jit</span><span class="p">(</span><span class="n">fft</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">forward4D</span><span class="p">,</span> <span class="n">observable</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="mf">1.0E-12</span><span class="p">))</span>
+<span class="n">fn</span> <span class="o">=</span> <span class="n">jit</span><span class="p">(</span><span class="n">fft</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">forward4D</span><span class="p">,</span> <span class="n">observable</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">partial</span><span class="p">(</span><span class="n">cosine</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">entropy</span><span class="o">=</span><span class="n">partial</span><span class="p">(</span><span class="n">shannon_entropy</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">background</span><span class="o">=</span><span class="mf">1.0E-12</span><span class="p">))</span>
 <span class="n">_</span> <span class="o">=</span> <span class="n">fn</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">block_until_ready</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -236,8 +245,8 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-CPU times: user 469 ms, sys: 69.8 ms, total: 539 ms
-Wall time: 113 ms
+CPU times: user 398 ms, sys: 18.6 ms, total: 417 ms
+Wall time: 529 ms
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
@@ -283,7 +292,7 @@ Wall time: 113 ms
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1000/1000 [01:46&lt;00:00,  9.41it/s]
+100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1000/1000 [01:24&lt;00:00, 11.82it/s]
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
