@@ -26,7 +26,7 @@ def frequency(weights:Array,
     ----------
     weights: Array
         weights to apply
-    mapping: Callable[[Array, *Any], Array]
+    mapping: Callable[..., Array]
         state transformation mapping
     final: bool, default=False
         flag to return final state
@@ -39,7 +39,7 @@ def frequency(weights:Array,
 
     Returns
     -------
-    Callable[[Array, *Any], Array | tuple[Array, Array]]
+    Callable[..., Array | tuple[Array, Array]]
 
     """
     factor = 2.0*jax.numpy.pi

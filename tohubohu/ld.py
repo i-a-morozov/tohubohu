@@ -22,14 +22,14 @@ def ld(weights: Array,
     ----------
     weights: Array
         weights to apply
-    forward: Callable[[Array, *Any], Array]
+    forward: Callable[..., Array]
         forward state transformation mapping
-    inverse: Callable[[Array, *Any], Array]
+    inverse: Callable[..., Array]
         inverse state transformation mapping
 
     Returns
     -------
-    Callable[[Array, *Any], tuple[Array, Array]]
+    Callable[..., tuple[Array, Array]]
 
     """
     def closure(state: Array, *args: Any) -> tuple[Array, Array]:

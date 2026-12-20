@@ -2,7 +2,7 @@
 Version and aliases
 
 """
-__version__ = '0.1.5'
+__version__ = '0.1.6'
 
 __all__ = [
     'nest',
@@ -24,6 +24,21 @@ __all__ = [
     'gali',
     'hsvd',
     'fft',
+    'fft_entropy',
+    'fft_spectrum',
+    'fft_distance',
+    'fft_coherence',
+    'fft_participation',
+    'fft_autocorrelation',
+    'hellinger_distance',
+    'jensen_shannon_divergence',
+    'wasserstein_distance',
+    'phase_coherence',
+    'participation_ratio',
+    'participation_scaling',
+    'spectral_autocorrelation',
+    'wiener_average',
+    'wiener_scaling',
     'shannon_entropy',
     'wiener_entropy',
     'renyi_entropy',
@@ -33,6 +48,7 @@ __all__ = [
     'hurst',
     'hexp',
     'fli',
+    'ftle',
     'ld',
     'directions',
     'da',
@@ -79,6 +95,21 @@ from tohubohu.gali import gali
 from tohubohu.hsvd import hsvd
 
 from tohubohu.fft import fft
+from tohubohu.fft import fft_entropy
+from tohubohu.fft import fft_spectrum
+from tohubohu.fft import fft_distance
+from tohubohu.fft import fft_coherence
+from tohubohu.fft import fft_participation
+from tohubohu.fft import fft_autocorrelation
+from tohubohu.fft import hellinger_distance
+from tohubohu.fft import jensen_shannon_divergence
+from tohubohu.fft import wasserstein_distance
+from tohubohu.fft import phase_coherence
+from tohubohu.fft import participation_ratio
+from tohubohu.fft import participation_scaling
+from tohubohu.fft import spectral_autocorrelation
+from tohubohu.fft import wiener_average
+from tohubohu.fft import wiener_scaling
 from tohubohu.fft import shannon_entropy
 from tohubohu.fft import wiener_entropy
 from tohubohu.fft import renyi_entropy
@@ -91,6 +122,7 @@ from tohubohu.hurst import hurst
 from tohubohu.hurst import hexp
 
 from tohubohu.fli import fli
+from tohubohu.fli import ftle
 
 from tohubohu.ld import ld
 

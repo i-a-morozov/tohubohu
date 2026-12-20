@@ -22,20 +22,20 @@ def nest(length: int, mapping: Callable[..., Array]) -> Callable[..., Array]:
     ----------
     length : int, positive
         number of iterations to perform
-    mapping : Callable[[Array, *Any], Array]
+    mapping : Callable[..., Array]
         state transformation mapping
         R^n x ... -> R^n
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     Note
     ----
-    Nest is equivalent to the following Python loop:
+    Nest is equivalent to the following Python loop::
 
-    for _ in range(n):
-        x = f(x, *args)
+        for _ in range(n):
+            x = f(x, *args)
 
     """
     def closure(x: Array, *args: Any) -> Array:
@@ -57,23 +57,23 @@ def nest_list(length: int, mapping: Callable[..., Array]) -> Callable[..., Array
     ----------
     length : int, positive
         number of iterations to perform
-    mapping : Callable[[Array, *Any], Array]
+    mapping : Callable[..., Array]
         state transformation mapping
         R^n x ... -> R^n
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     Note
     ----
     Initial value is not included in the output, output length is equal to the number of iterations
-    Accumulate is equivalent to the following Python loop:
+    Accumulate is equivalent to the following Python loop::
 
-    xs = []
-    for _ in range(n):
-        x = f(x, *args)
-        xs.append(x)
+        xs = []
+        for _ in range(n):
+            x = f(x, *args)
+            xs.append(x)
 
     """
     def closure(x: Array, *args: Any) -> Array:
@@ -92,21 +92,21 @@ def fold(mappings: Sequence[Callable[..., Array]]) -> Callable[..., Array]:
 
     Parameters
     ----------
-    mappings : Sequence[Callable[[Array, *Any], Array]]
+    mappings : Sequence[Callable[..., Array]]
         ordered sequence of transformation (identical signature) functions
         [R^n x ... -> R^n]
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     Note
     ----
-    All mappings are assumed to have identical signature  f(x, *args) and R^n x ... -> R^n
-    Fold over a list of mappings is equivalent to the following Python loop:
+    All mappings are assumed to have the same signature ``f(x, *args)`` and R^n x ... -> R^n
+    Fold over a list of mappings is equivalent to the following Python loop::
 
-    for f in fs:
-        x = f(x, *args)
+        for f in fs:
+            x = f(x, *args)
 
     """
     idxs: Array = jax.numpy.arange(len(mappings))
@@ -127,23 +127,23 @@ def fold_list(mappings: Sequence[Callable[..., Array]]) -> Callable[..., Array]:
 
     Parameters
     ----------
-    mappings : Sequence[Callable[[Array, *Any], Array]]
+    mappings : Sequence[Callable[..., Array]]
         ordered sequence of transformation (identical signature) functions
         [R^n x ... -> R^n]
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     Note
     ----
-    All mappings are assumed to have identical signature  f(x, *args) and R^n x ... -> R^n
-    Fold over a list of mappings is equivalent to the following Python loop:
+    All mappings are assumed to have the same signature ``f(x, *args)`` and R^n x ... -> R^n
+    Fold over a list of mappings is equivalent to the following Python loop::
 
-    xs = []
-    for f in fs:
-        x = f(x, *args)
-        xs.append(x)
+        xs = []
+        for f in fs:
+            x = f(x, *args)
+            xs.append(x)
 
     """
     idxs: Array = jax.numpy.arange(len(mappings))

@@ -18,16 +18,8 @@ def construct(sequence:Array, *,
     """
     Construct high dimensional time delayed embedding (Hankel matrix representation)
 
-    Given a sequence [x[0], x[1], x[2], x[3], ..., x[n-1]] and delay T:
-
-    matrix = [
-        [x[0*T], x[1*T] , ...],
-        [x[1*T], x[2*T], ...],
-        [x[2*T], x[3*T], ...],
-        ...
-    ]
-
-    matrix.shape = (dimension, length)
+    For delay T, entry (i, j) is sequence[(i + j) * T]
+    The matrix has shape (dimension, length)
 
     Parameters
     ----------

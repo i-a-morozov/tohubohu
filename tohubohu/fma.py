@@ -28,7 +28,7 @@ def fma(length:int,
         number of intervals
     weights: Array
         weights to apply
-    mapping: Callable[[Array, *Any], Array]
+    mapping: Callable[..., Array]
         state transformation mapping
     sigma: float, default=0.0
         noise standard deviation
@@ -36,11 +36,11 @@ def fma(length:int,
     Notes
     -----
     If sigma is non-zero, the returned callable expects a random key:
-    ``closure(state, key, *args)``.
+    ``closure(state, key, *args)``
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     """
     def indicator(state: Array, key: Optional[Array], *args: Any) -> Array:
@@ -75,16 +75,16 @@ def fma_fb(weights: Array,
     ----------
     weights: Array
         weights to apply
-    forward: Callable[[Array, *Any], Array]
+    forward: Callable[..., Array]
         forward state transformation mapping
-    inverse: Callable[[Array, *Any], Array]
+    inverse: Callable[..., Array]
         inverse state transformation mapping
     epsilon:float, default=1.0E-16
         perturbation epsilon
 
     Returns
     -------
-    Callable[[Array, *Any], tuple[Array, Array, Array]]
+    Callable[..., tuple[Array, Array, Array]]
 
     """
     fn_forward = frequency(weights, forward, final=True)

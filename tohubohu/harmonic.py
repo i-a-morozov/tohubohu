@@ -29,7 +29,7 @@ def harmonics(order:int,
     order: int
         order
     basis: Array
-        fundamental frequencie
+        fundamental frequencies
     limit: float, default=1.0
         frequency aliasing period
     offset: float, default=-0.5

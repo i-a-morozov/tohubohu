@@ -78,7 +78,7 @@ def hurst(n: int,
     ----------
     n: int
         number of map iterations
-    mapping: Callable[[Array, *Any], Array]
+    mapping: Callable[..., Array]
         state transformation mapping
     observable: Callable[[Array], Array]
         convert the complete orbit to a one-dimensional time series

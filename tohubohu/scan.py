@@ -2,7 +2,7 @@
 Scan utilities
 --------------
 
-Factories for bounded iteration and grid scans.
+Factories for bounded iteration and grid scans
 
 """
 from typing import Any
@@ -32,12 +32,12 @@ def iterate(length: int, radius: float, mapping: Callable[..., Array]) -> Callab
         number of iterations to perform
     radius: float
         threshold radius
-    mapping: Callable[[Array, *Any], Array]
+    mapping: Callable[..., Array]
         state transformation mapping
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     """
     threshold = radius*radius
@@ -65,12 +65,12 @@ def count(length: int, radius: float, mapping: Callable[..., Array]) -> Callable
         number of iterations to perform
     radius: float
         threshold radius
-    mapping: Callable[[Array, *Any], Array]
+    mapping: Callable[..., Array]
         state transformation mapping
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     """
     threshold = radius*radius
@@ -100,12 +100,12 @@ def orbit(length: int, radius: float, mapping: Callable[..., Array]) -> Callable
         number of iterations to perform
     radius: float
         threshold radius
-    mapping: Callable[[Array, *Any], Array]
+    mapping: Callable[..., Array]
         state transformation mapping
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     Note
     ----
@@ -138,12 +138,12 @@ def final(length: int, mapping: Callable[..., Array]) -> Callable[..., Array]:
     ----------
     length: int, non-negative
         number of iterations to perform
-    mapping: Callable[[Array, *Any], Array]
+    mapping: Callable[..., Array]
         state transformation mapping
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     """
     return nest(length, mapping)
@@ -157,7 +157,7 @@ def scan(grid: Array, generator: Callable[..., Array], *args: Any) -> Array:
     ----------
     grid: Array
         grid of initial conditions
-    generator: Callable[[Array, *Any], Array]
+    generator: Callable[..., Array]
         result generator acting on a single initial condition
     *args: Any
         additional arguments passed unchanged to generator

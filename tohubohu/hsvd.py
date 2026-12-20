@@ -68,9 +68,9 @@ def hsvd(n:int,
     ----------
     n: int
         number of iterations to perform
-    mapping: Callable[[Array, *Any], Array]
+    mapping: Callable[..., Array]
         state transformation mapping
-    observable: Callable[[Array, *Any], Array]
+    observable: Callable[..., Array]
         function to apply
     delay: int, default=1
         delay

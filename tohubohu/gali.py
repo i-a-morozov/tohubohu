@@ -30,7 +30,7 @@ def gali(n:int,
     ----------
     n: int
         number of iterations to perform
-    mapping: Callable[[Array, *Any], Array]
+    mapping: Callable[..., Array]
         state transformation mapping
     normalize: bool, default=True
         flag to normalize alignment vectors
@@ -43,7 +43,7 @@ def gali(n:int,
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     """
     def wrapper(x:Array, *args: Any) -> tuple[Array, Array]:
@@ -94,7 +94,7 @@ def counter(n:int,
         maximum number of iterations to perform
     value: float
         target indicator value
-    mapping: Callable[[Array, *Any], Array]
+    mapping: Callable[..., Array]
         state transformation mapping
     normalize: bool, default=True
         flag to normalize alignment vectors
@@ -103,7 +103,7 @@ def counter(n:int,
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     """
     def wrapper(x:Array, *args: Any) -> tuple[Array, Array]:

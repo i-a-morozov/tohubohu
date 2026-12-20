@@ -24,16 +24,16 @@ def rem(n:int,
     ----------
     n: int
         number of iterations to perform
-    forward: Callable[[Array, *Any], Array]
+    forward: Callable[..., Array]
         forward state transformation mapping
-    inverse: Callable[[Array, *Any], Array]
+    inverse: Callable[..., Array]
         inverse state transformation mapping
     epsilon:float, default=1.0E-16
         perturbation epsilon
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     """
     fn_inverse = nest(n, inverse)

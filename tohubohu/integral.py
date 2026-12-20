@@ -25,12 +25,12 @@ def integral(weights: Array,
         weights to apply
     observable: Callable[[Array, Array], Array]
         phase space observable
-    mapping: Callable[[Array, *Any], Array]
+    mapping: Callable[..., Array]
         state transformation mapping
 
     Returns
     -------
-    Callable[[Array, *Any], tuple[Array, Array]]
+    Callable[..., tuple[Array, Array]]
 
     """
     def closure(state: Array, *args: Any) -> tuple[Array, Array]:
@@ -61,12 +61,12 @@ def integrate(length:int,
         weights to apply
     observable: Callable[[Array, Array], Array]
         phase space observable        
-    mapping: Callable[[Array, *Any], Array]
+    mapping: Callable[..., Array]
         state transformation mapping
 
     Returns
     -------
-    Callable[[Array, *Any], Array]
+    Callable[..., Array]
 
     """
     fn = integral(weights, observable, mapping)
@@ -93,16 +93,16 @@ def integrate_fb(weights: Array,
         weights to apply
     observable: Callable[[Array, Array], Array]
         phase space observable           
-    forward: Callable[[Array, *Any], Array]
+    forward: Callable[..., Array]
         forward state transformation mapping
-    inverse: Callable[[Array, *Any], Array]
+    inverse: Callable[..., Array]
         inverse state transformation mapping
     epsilon:float, default=1.0E-16
         perturbation epsilon
 
     Returns
     -------
-    Callable[[Array, *Any], tuple[Array, Array, Array]]
+    Callable[..., tuple[Array, Array, Array]]
 
     """
     fn_forward = integral(weights, observable, forward)

@@ -84,7 +84,7 @@ def da(step: float,
         origin
     directions: Array
         search directions, (..., dimension)
-    objective: Callable[[Array, *Any], Array]
+    objective: Callable[..., Array]
         search objective
     *args: Any
         additional arguments passed to objective
@@ -144,7 +144,7 @@ def refine(step: float,
         number of bisection steps
     start: Array
         starting radii
-    objective: Callable[[Array, *Any], Array]
+    objective: Callable[..., Array]
         search objective
     *args: Any
         additional arguments passed to objective
