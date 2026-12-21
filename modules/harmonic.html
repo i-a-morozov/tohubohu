@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>&lt;no title&gt; &mdash; tohubohu  documentation</title>
+  <title>Harmonic spectrum and entropy &mdash; tohubohu  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
@@ -17,11 +17,13 @@
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="&lt;no title&gt;" href="hurst.html" />
-    <link rel="prev" title="&lt;no title&gt;" href="fft.html" /> 
+    <link rel="next" title="Hurst exponent" href="hurst.html" />
+    <link rel="prev" title="FFT indicators" href="fft.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -74,20 +76,37 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-26.html">Example-27: Accumulated FFT entropy in 2D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-27.html">Example-27: Harmonic spectra and entropy in 4D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-28.html">Example-28: FFT and harmonic entropy in the 2D and 4D Hénon map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-29.html">Example-29: Entropy change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-30.html">Example-30: Spectral distance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-31.html">Example-31: Phase coherence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-32.html">Example-32: Spectral participation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-33.html">Example-33: Linear autocorrelation and Wiener’s theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-34.html">Example-34: Clustering with FFT based indicators</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API:</span></p>
-<ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../indicators.html">Choosing a chaos indicator</a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html">Functional</a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.fold"><code class="docutils literal notranslate"><span class="pre">fold()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.fold_list"><code class="docutils literal notranslate"><span class="pre">fold_list()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.nest"><code class="docutils literal notranslate"><span class="pre">nest()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.nest_list"><code class="docutils literal notranslate"><span class="pre">nest_list()</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="rem.html">REM</a></li>
-<li class="toctree-l1"><a class="reference internal" href="rem.html#tohubohu.rem.rem"><code class="docutils literal notranslate"><span class="pre">rem()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="scan.html">Survival and dynamic aperture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rem.html">Reversibility error</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ld.html">Lagrangian descriptors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integral.html">Weighted trajectory integrals</a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html">Filter</a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.cosine"><code class="docutils literal notranslate"><span class="pre">cosine()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.exponential"><code class="docutils literal notranslate"><span class="pre">exponential()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.kaiser"><code class="docutils literal notranslate"><span class="pre">kaiser()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequency.html">Fundamental frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fma.html">Frequency map analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gali.html">Generalized alignment index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hsvd.html">Hankel SVD entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fft.html">FFT indicators</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Harmonic spectrum and entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hurst.html">Hurst exponent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fli.html">Fast Lyapunov indicators</a></li>
 </ul>
 
         </div>
@@ -104,7 +123,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">&lt;no title&gt;</li>
+      <li class="breadcrumb-item active">Harmonic spectrum and entropy</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/modules/harmonic.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -114,13 +133,75 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  
+  <section id="harmonic-spectrum-and-entropy">
+<h1>Harmonic spectrum and entropy<a class="headerlink" href="#harmonic-spectrum-and-entropy" title="Link to this heading"></a></h1>
+<p>The harmonic indicator estimates the fundamental frequencies separately
+for every orbit. Each row of the integer table selects a combination of
+these frequencies. In the <a class="reference internal" href="../indicators.html"><span class="doc">shared 4D example</span></a>, the
+row <span class="math notranslate nohighlight">\((i,j)\)</span> selects <span class="math notranslate nohighlight">\(i\nu_x+j\nu_y\)</span>, wrapped into
+<span class="math notranslate nohighlight">\([-1/2,1/2)\)</span> cycles per turn.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Computation for n mapped states</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Data used</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frequencies</span></code></p></td>
+<td><p>n − 1 phase advances</p></td>
+<td><p>One fundamental frequency per coordinate pair</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spectrum</span></code></p></td>
+<td><p>n states and n observable samples</p></td>
+<td><p>Basis, wrapped frequencies and one cosine/sine pair per table row</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">indicator</span></code></p></td>
+<td><p>Existing orbit</p></td>
+<td><p>Entropy of the selected harmonic powers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">harmonic</span></code></p></td>
+<td><p>n forward iterations</p></td>
+<td><p>Callable that tracks the orbit and returns the entropy</p></td>
+</tr>
+</tbody>
+</table>
+<p>Use the keys of <code class="docutils literal notranslate"><span class="pre">harmonics</span></code> to build the table once. The placeholder
+basis below fixes its dimension. The factory recomputes the frequencies
+from each trajectory. Order 8 includes DC and both signs of every index
+with <span class="math notranslate nohighlight">\(|i|+|j|\leq 8\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu</span><span class="w"> </span><span class="kn">import</span> <span class="n">cosine</span><span class="p">,</span> <span class="n">harmonic</span><span class="p">,</span> <span class="n">harmonics</span><span class="p">,</span> <span class="n">nest_list</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu.harmonic</span><span class="w"> </span><span class="kn">import</span> <span class="n">spectrum</span>
+
+<span class="n">table</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">harmonics</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">))))</span>
+<span class="n">window</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">cosine</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">windows</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">frequency_weights</span><span class="o">=</span><span class="n">window</span><span class="p">,</span> <span class="n">parameter_weights</span><span class="o">=</span><span class="n">window</span><span class="p">)</span>
+<span class="n">estimate</span> <span class="o">=</span> <span class="n">harmonic</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">observable</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="o">**</span><span class="n">windows</span><span class="p">)</span>
+<span class="n">entropy</span> <span class="o">=</span> <span class="n">estimate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+
+<span class="n">orbit</span> <span class="o">=</span> <span class="n">nest_list</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)(</span><span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+<span class="n">basis</span><span class="p">,</span> <span class="n">tunes</span><span class="p">,</span> <span class="n">coefficients</span> <span class="o">=</span> <span class="n">spectrum</span><span class="p">(</span><span class="n">orbit</span><span class="p">,</span> <span class="n">observable</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="o">**</span><span class="n">windows</span><span class="p">)</span>
+<span class="n">amplitudes</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">coefficients</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Both window arguments are callables. The frequency window receives
+n − 1 and the coefficient window receives n. The default indicator
+standardizes the observable and computes normalized Shannon entropy
+from <span class="math notranslate nohighlight">\(c^2+s^2\)</span> plus a background. Pass <code class="docutils literal notranslate"><span class="pre">entropy=wiener_entropy</span></code>
+for spectral flatness. A real observable gives equal amplitudes for
+opposite indices. Keep the table and window choices fixed when
+comparing initial conditions.</p>
+</section>
+
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="fft.html" class="btn btn-neutral float-left" title="&lt;no title&gt;" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="hurst.html" class="btn btn-neutral float-right" title="&lt;no title&gt;" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="fft.html" class="btn btn-neutral float-left" title="FFT indicators" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hurst.html" class="btn btn-neutral float-right" title="Hurst exponent" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

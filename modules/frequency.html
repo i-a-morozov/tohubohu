@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>&lt;no title&gt; &mdash; tohubohu  documentation</title>
+  <title>Fundamental frequencies &mdash; tohubohu  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
@@ -17,10 +17,12 @@
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="&lt;no title&gt;" href="fma.html" />
+    <link rel="next" title="Frequency map analysis" href="fma.html" />
     <link rel="prev" title="Filter" href="filter.html" /> 
 </head>
 
@@ -74,20 +76,37 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-26.html">Example-27: Accumulated FFT entropy in 2D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-27.html">Example-27: Harmonic spectra and entropy in 4D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-28.html">Example-28: FFT and harmonic entropy in the 2D and 4D Hénon map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-29.html">Example-29: Entropy change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-30.html">Example-30: Spectral distance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-31.html">Example-31: Phase coherence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-32.html">Example-32: Spectral participation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-33.html">Example-33: Linear autocorrelation and Wiener’s theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-34.html">Example-34: Clustering with FFT based indicators</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API:</span></p>
-<ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../indicators.html">Choosing a chaos indicator</a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html">Functional</a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.fold"><code class="docutils literal notranslate"><span class="pre">fold()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.fold_list"><code class="docutils literal notranslate"><span class="pre">fold_list()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.nest"><code class="docutils literal notranslate"><span class="pre">nest()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.nest_list"><code class="docutils literal notranslate"><span class="pre">nest_list()</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="rem.html">REM</a></li>
-<li class="toctree-l1"><a class="reference internal" href="rem.html#tohubohu.rem.rem"><code class="docutils literal notranslate"><span class="pre">rem()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="scan.html">Survival and dynamic aperture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rem.html">Reversibility error</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ld.html">Lagrangian descriptors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integral.html">Weighted trajectory integrals</a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html">Filter</a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.cosine"><code class="docutils literal notranslate"><span class="pre">cosine()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.exponential"><code class="docutils literal notranslate"><span class="pre">exponential()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.kaiser"><code class="docutils literal notranslate"><span class="pre">kaiser()</span></code></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Fundamental frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fma.html">Frequency map analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gali.html">Generalized alignment index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hsvd.html">Hankel SVD entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fft.html">FFT indicators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonic.html">Harmonic spectrum and entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hurst.html">Hurst exponent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fli.html">Fast Lyapunov indicators</a></li>
 </ul>
 
         </div>
@@ -104,7 +123,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">&lt;no title&gt;</li>
+      <li class="breadcrumb-item active">Fundamental frequencies</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/modules/frequency.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -114,13 +133,55 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  
+  <section id="fundamental-frequencies">
+<h1>Fundamental frequencies<a class="headerlink" href="#fundamental-frequencies" title="Link to this heading"></a></h1>
+<p>Store the state as all positions followed by all momenta, as in the
+<a class="reference internal" href="../indicators.html"><span class="doc">shared 4D example</span></a>. Each pair defines a phase
+<span class="math notranslate nohighlight">\(\phi_i=\operatorname{atan2}(q_i,p_i)\)</span>. The estimator uses the
+initial phase and N mapped states to obtain N phase advances per pair.</p>
+<div class="math notranslate nohighlight">
+\[\nu = \frac{1}{2\pi}\sum_{i=0}^{N-1} w_i
+    \left[(\phi_{i+1}-\phi_i)\bmod 2\pi\right].\]</div>
+<p>Supply an array of weights summing to one for frequencies in cycles
+per turn. The estimator uses the array directly. The exponential
+window already sums to one. Normalize a cosine window explicitly.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu</span><span class="w"> </span><span class="kn">import</span> <span class="n">cosine</span><span class="p">,</span> <span class="n">frequency</span>
+
+<span class="n">weights</span> <span class="o">=</span> <span class="n">cosine</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">estimate</span> <span class="o">=</span> <span class="n">frequency</span><span class="p">(</span><span class="n">weights</span> <span class="o">/</span> <span class="n">weights</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">final</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">last_state</span><span class="p">,</span> <span class="n">tunes</span> <span class="o">=</span> <span class="n">estimate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Return values for a state of length 2d</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Default</p></td>
+<td><p>Vector of d frequencies</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">final=True</span></code></p></td>
+<td><p>Final state and frequency vector</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">orbit=True</span></code></p></td>
+<td><p>N observed states and frequency vector, even if <code class="docutils literal notranslate"><span class="pre">final=True</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>For consecutive records, see <a class="reference internal" href="fma.html"><span class="doc">Frequency map analysis</span></a>. For an existing orbit with N
+states, <code class="xref py py-func docutils literal notranslate"><span class="pre">tohubohu.harmonic.frequencies()</span></code> uses the N − 1 advances
+between those states and normalizes its own window.</p>
+</section>
+
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="filter.html" class="btn btn-neutral float-left" title="Filter" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="fma.html" class="btn btn-neutral float-right" title="&lt;no title&gt;" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="fma.html" class="btn btn-neutral float-right" title="Frequency map analysis" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

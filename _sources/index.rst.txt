@@ -1,5 +1,5 @@
 Welcome to tohubohu's documentation!
-===================================
+====================================
 
 JAX composable differentiable chaos indicators 
 
@@ -36,14 +36,24 @@ JAX composable differentiable chaos indicators
    examples/example-26.ipynb
    examples/example-27.ipynb
    examples/example-28.ipynb
+   examples/example-29.ipynb
+   examples/example-30.ipynb
+   examples/example-31.ipynb
+   examples/example-32.ipynb
+   examples/example-33.ipynb
+   examples/example-34.ipynb
 
 .. toctree::
    :caption: API:
    :maxdepth: 1
 
+   indicators.rst
    modules/utils.rst
    modules/functional.rst
+   modules/scan.rst
    modules/rem.rst
+   modules/ld.rst
+   modules/integral.rst
    modules/filter.rst
    modules/frequency.rst
    modules/fma.rst

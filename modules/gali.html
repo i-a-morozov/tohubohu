@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>&lt;no title&gt; &mdash; tohubohu  documentation</title>
+  <title>Generalized alignment index &mdash; tohubohu  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="&lt;no title&gt;" href="embedding.html" />
-    <link rel="prev" title="&lt;no title&gt;" href="fma.html" /> 
+    <link rel="prev" title="Frequency map analysis" href="fma.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -74,20 +74,37 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-26.html">Example-27: Accumulated FFT entropy in 2D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-27.html">Example-27: Harmonic spectra and entropy in 4D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-28.html">Example-28: FFT and harmonic entropy in the 2D and 4D Hénon map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-29.html">Example-29: Entropy change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-30.html">Example-30: Spectral distance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-31.html">Example-31: Phase coherence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-32.html">Example-32: Spectral participation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-33.html">Example-33: Linear autocorrelation and Wiener’s theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-34.html">Example-34: Clustering with FFT based indicators</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API:</span></p>
-<ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../indicators.html">Choosing a chaos indicator</a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html">Functional</a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.fold"><code class="docutils literal notranslate"><span class="pre">fold()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.fold_list"><code class="docutils literal notranslate"><span class="pre">fold_list()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.nest"><code class="docutils literal notranslate"><span class="pre">nest()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.nest_list"><code class="docutils literal notranslate"><span class="pre">nest_list()</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="rem.html">REM</a></li>
-<li class="toctree-l1"><a class="reference internal" href="rem.html#tohubohu.rem.rem"><code class="docutils literal notranslate"><span class="pre">rem()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="scan.html">Survival and dynamic aperture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rem.html">Reversibility error</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ld.html">Lagrangian descriptors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integral.html">Weighted trajectory integrals</a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html">Filter</a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.cosine"><code class="docutils literal notranslate"><span class="pre">cosine()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.exponential"><code class="docutils literal notranslate"><span class="pre">exponential()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.kaiser"><code class="docutils literal notranslate"><span class="pre">kaiser()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequency.html">Fundamental frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fma.html">Frequency map analysis</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Generalized alignment index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hsvd.html">Hankel SVD entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fft.html">FFT indicators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonic.html">Harmonic spectrum and entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hurst.html">Hurst exponent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fli.html">Fast Lyapunov indicators</a></li>
 </ul>
 
         </div>
@@ -104,7 +121,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">&lt;no title&gt;</li>
+      <li class="breadcrumb-item active">Generalized alignment index</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/modules/gali.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -114,12 +131,55 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  
+  <section id="generalized-alignment-index">
+<h1>Generalized alignment index<a class="headerlink" href="#generalized-alignment-index" title="Link to this heading"></a></h1>
+<p>GALI measures the volume spanned by k tangent vectors after propagation
+by the map’s Jacobian. Supply the vectors as the rows of an array of
+shape <code class="docutils literal notranslate"><span class="pre">(k,</span> <span class="pre">x.size)</span></code>. By default each row is normalized after every
+step. The product of the singular values of this matrix is the index.</p>
+<p>For unit vectors the volume is one for an orthogonal set and approaches
+zero as the vectors become linearly dependent. The choice of k matters.
+For example, three directions confined to a two-dimensional tangent
+space cannot sustain a nonzero volume.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Measurements over n iterations</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Call</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gali(n,</span> <span class="pre">mapping)</span></code></p></td>
+<td><p>Volume after the final step</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gali(n,</span> <span class="pre">mapping,</span> <span class="pre">minimum=True)</span></code></p></td>
+<td><p>Smallest volume, including the initial vectors</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">counter(n,</span> <span class="pre">value,</span> <span class="pre">mapping)</span></code></p></td>
+<td><p>First step with volume at or below the threshold, or n if never reached</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu</span><span class="w"> </span><span class="kn">import</span> <span class="n">gali</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu.gali</span><span class="w"> </span><span class="kn">import</span> <span class="n">counter</span>
+
+<span class="n">vectors</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]</span>
+<span class="n">volume</span> <span class="o">=</span> <span class="n">gali</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)(</span><span class="n">x</span><span class="p">,</span> <span class="n">vectors</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+<span class="n">first_crossing</span> <span class="o">=</span> <span class="n">counter</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span> <span class="mf">1.e-8</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)(</span><span class="n">x</span><span class="p">,</span> <span class="n">vectors</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In the <a class="reference internal" href="../indicators.html"><span class="doc">shared 4D example</span></a> these two vectors
+measure area. Use <code class="docutils literal notranslate"><span class="pre">full=True</span></code> with <code class="docutils literal notranslate"><span class="pre">gali</span></code> to also receive the final
+state and tangent vectors. With <code class="docutils literal notranslate"><span class="pre">normalize=False</span></code>, changes in vector
+length also affect the volume.</p>
+</section>
+
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="fma.html" class="btn btn-neutral float-left" title="&lt;no title&gt;" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fma.html" class="btn btn-neutral float-left" title="Frequency map analysis" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="embedding.html" class="btn btn-neutral float-right" title="&lt;no title&gt;" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

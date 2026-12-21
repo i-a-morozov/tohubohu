@@ -1,0 +1,333 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Survival and dynamic aperture &mdash; tohubohu  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reversibility error" href="rem.html" />
+    <link rel="prev" title="Functional" href="functional.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            tohubohu
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-00.html">Example-01: Functional iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-01.html">Example-02: REM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-02.html">Example-03: REM (differentiable)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-03.html">Example-04: Frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-04.html">Example-05: Frequency (Jacobian)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-05.html">Example-06: FMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-06.html">Example-07: FMA (differentiable)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-07.html">Example-08: GALI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-08.html">Example-09: GALI (differentiable)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-09.html">Example-10: Hankel SVD entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-10.html">Example-11: FLI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-11.html">Example-12: Gingerbreadman map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-12.html">Example-13: Periodic fixed points (Henon mapping)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-13.html">Example-14: Heteroclinic tangle (Henon mapping)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-14.html">Example-15: Differentiable fixed point</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-15.html">Example-16: Henon fractal (parametric fixed points)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-16.html">Example-17: FMA-FB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-17.html">Example-18: LD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-18.html">Example-19: Phase space structure exploration by chaos indicators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-19.html">Example-20: Mode locking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-20.html">Example-21: Periodic fixed points (4D accelerator mapping)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-21.html">Example-22: Unstable initials coloring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-22.html">Example-23: FFT spectral entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-23.html">Example-24: Hurst exponent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-24.html">Example-24: Noise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-25.html">Example-26: FFT entropy comparison</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-26.html">Example-27: Accumulated FFT entropy in 2D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-27.html">Example-27: Harmonic spectra and entropy in 4D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-28.html">Example-28: FFT and harmonic entropy in the 2D and 4D Hénon map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-29.html">Example-29: Entropy change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-30.html">Example-30: Spectral distance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-31.html">Example-31: Phase coherence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-32.html">Example-32: Spectral participation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-33.html">Example-33: Linear autocorrelation and Wiener’s theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-34.html">Example-34: Clustering with FFT based indicators</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../indicators.html">Choosing a chaos indicator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="functional.html">Functional</a></li>
+<li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.fold"><code class="docutils literal notranslate"><span class="pre">fold()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.fold_list"><code class="docutils literal notranslate"><span class="pre">fold_list()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.nest"><code class="docutils literal notranslate"><span class="pre">nest()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.nest_list"><code class="docutils literal notranslate"><span class="pre">nest_list()</span></code></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Survival and dynamic aperture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#dynamic-aperture-along-rays">Dynamic aperture along rays</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scan-utilities">Scan utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tohubohu.scan.count"><code class="docutils literal notranslate"><span class="pre">count()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tohubohu.scan.final"><code class="docutils literal notranslate"><span class="pre">final()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tohubohu.scan.iterate"><code class="docutils literal notranslate"><span class="pre">iterate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tohubohu.scan.orbit"><code class="docutils literal notranslate"><span class="pre">orbit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tohubohu.scan.scan"><code class="docutils literal notranslate"><span class="pre">scan()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rem.html">Reversibility error</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ld.html">Lagrangian descriptors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integral.html">Weighted trajectory integrals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html">Filter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.cosine"><code class="docutils literal notranslate"><span class="pre">cosine()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.exponential"><code class="docutils literal notranslate"><span class="pre">exponential()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.kaiser"><code class="docutils literal notranslate"><span class="pre">kaiser()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequency.html">Fundamental frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fma.html">Frequency map analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gali.html">Generalized alignment index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hsvd.html">Hankel SVD entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fft.html">FFT indicators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonic.html">Harmonic spectrum and entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hurst.html">Hurst exponent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fli.html">Fast Lyapunov indicators</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">tohubohu</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Survival and dynamic aperture</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/scan.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="survival-and-dynamic-aperture">
+<h1>Survival and dynamic aperture<a class="headerlink" href="#survival-and-dynamic-aperture" title="Link to this heading"></a></h1>
+<p>Check survival over the entire tracking interval before comparing
+indicators. The bounded iteration factories test the initial state and
+each successive state against a Euclidean radius. A trajectory that
+leaves the radius fails the test even if it later returns.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Results over n turns</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Factory</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">iterate(n,</span> <span class="pre">radius,</span> <span class="pre">mapping)</span></code></p></td>
+<td><p>True if the trajectory stays within the radius</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">count(n,</span> <span class="pre">radius,</span> <span class="pre">mapping)</span></code></p></td>
+<td><p>Number of successful steps before the first failure</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">orbit(n,</span> <span class="pre">radius,</span> <span class="pre">mapping)</span></code></p></td>
+<td><p>Mapped states through the first failing step, followed by NaNs</p></td>
+</tr>
+</tbody>
+</table>
+<p>Import the survival test from <code class="docutils literal notranslate"><span class="pre">tohubohu.scan</span></code>. In the
+<a class="reference internal" href="../indicators.html"><span class="doc">shared 4D example</span></a>, the following scan checks
+the initial point and a second point twice as far from the origin.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu.scan</span><span class="w"> </span><span class="kn">import</span> <span class="n">iterate</span><span class="p">,</span> <span class="n">scan</span>
+
+<span class="n">survives</span> <span class="o">=</span> <span class="n">iterate</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">])</span>
+<span class="n">mask</span> <span class="o">=</span> <span class="n">scan</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">survives</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="dynamic-aperture-along-rays">
+<h2>Dynamic aperture along rays<a class="headerlink" href="#dynamic-aperture-along-rays" title="Link to this heading"></a></h2>
+<p>Use the same survival test as a Boolean objective. The example samples
+32 rays in the position plane, then bisects the interval beyond the
+last accepted radius on each ray. The search radius of 0.8 limits the
+initial positions. The survival radius of 5.0 bounds the tracked states.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu</span><span class="w"> </span><span class="kn">import</span> <span class="n">da</span><span class="p">,</span> <span class="n">directions</span><span class="p">,</span> <span class="n">refine</span>
+
+<span class="n">origin</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">rays</span> <span class="o">=</span> <span class="n">directions</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ij</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">radii</span><span class="p">,</span> <span class="n">points</span> <span class="o">=</span> <span class="n">da</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">rays</span><span class="p">,</span> <span class="n">survives</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+<span class="n">refined</span><span class="p">,</span> <span class="n">boundary</span> <span class="o">=</span> <span class="n">refine</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">rays</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">radii</span><span class="p">,</span> <span class="n">survives</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The scan follows the connected sequence of accepted samples starting
+at the origin. A detached stable island beyond a failed sample does
+not extend that boundary. A result at the search limit means that
+the scan did not resolve an outer boundary on that ray.</p>
+<section id="scan-utilities">
+<span id="module-tohubohu.scan"></span><h3>Scan utilities<a class="headerlink" href="#scan-utilities" title="Link to this heading"></a></h3>
+<p>Factories for bounded iteration and grid scans</p>
+</section>
+<dl class="py function">
+<dt class="sig sig-object py" id="tohubohu.scan.count">
+<span class="sig-prename descclassname"><span class="pre">tohubohu.scan.</span></span><span class="sig-name descname"><span class="pre">count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">jax.Array</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">jax.Array</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/tohubohu/scan.html#count"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tohubohu.scan.count" title="Link to this definition"></a></dt>
+<dd><p>Survival count factory</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>length</strong> (<em>int</em><em>, </em><em>positive</em>) – number of iterations to perform</p></li>
+<li><p><strong>radius</strong> (<em>float</em>) – threshold radius</p></li>
+<li><p><strong>mapping</strong> (<em>Callable</em><em>[</em><em>...</em><em>, </em><em>Array</em><em>]</em>) – state transformation mapping</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Callable[…, Array]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tohubohu.scan.final">
+<span class="sig-prename descclassname"><span class="pre">tohubohu.scan.</span></span><span class="sig-name descname"><span class="pre">final</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">jax.Array</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">jax.Array</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/tohubohu/scan.html#final"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tohubohu.scan.final" title="Link to this definition"></a></dt>
+<dd><p>Final iterate factory</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>length</strong> (<em>int</em><em>, </em><em>non-negative</em>) – number of iterations to perform</p></li>
+<li><p><strong>mapping</strong> (<em>Callable</em><em>[</em><em>...</em><em>, </em><em>Array</em><em>]</em>) – state transformation mapping</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Callable[…, Array]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tohubohu.scan.iterate">
+<span class="sig-prename descclassname"><span class="pre">tohubohu.scan.</span></span><span class="sig-name descname"><span class="pre">iterate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">jax.Array</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">jax.Array</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/tohubohu/scan.html#iterate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tohubohu.scan.iterate" title="Link to this definition"></a></dt>
+<dd><p>Bounded iteration factory</p>
+<p>Creates a function acting on initial condition
+Returns True/False if corresponding orbit is bounded/unbounded within given threshold radius</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>length</strong> (<em>int</em><em>, </em><em>non-negative</em>) – number of iterations to perform</p></li>
+<li><p><strong>radius</strong> (<em>float</em>) – threshold radius</p></li>
+<li><p><strong>mapping</strong> (<em>Callable</em><em>[</em><em>...</em><em>, </em><em>Array</em><em>]</em>) – state transformation mapping</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Callable[…, Array]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tohubohu.scan.orbit">
+<span class="sig-prename descclassname"><span class="pre">tohubohu.scan.</span></span><span class="sig-name descname"><span class="pre">orbit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">jax.Array</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">jax.Array</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/tohubohu/scan.html#orbit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tohubohu.scan.orbit" title="Link to this definition"></a></dt>
+<dd><p>Bounded orbit factory</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>length</strong> (<em>int</em><em>, </em><em>non-negative</em>) – number of iterations to perform</p></li>
+<li><p><strong>radius</strong> (<em>float</em>) – threshold radius</p></li>
+<li><p><strong>mapping</strong> (<em>Callable</em><em>[</em><em>...</em><em>, </em><em>Array</em><em>]</em>) – state transformation mapping</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Callable[…, Array]</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Initial value is not included in the output
+Output after escape is padded by NaN values</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tohubohu.scan.scan">
+<span class="sig-prename descclassname"><span class="pre">tohubohu.scan.</span></span><span class="sig-name descname"><span class="pre">scan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">jax.Array</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">jax.Array</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">jax.Array</span></span></span><a class="reference internal" href="../_modules/tohubohu/scan.html#scan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tohubohu.scan.scan" title="Link to this definition"></a></dt>
+<dd><p>Vectorized scan over initial conditions</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>grid</strong> (<em>Array</em>) – grid of initial conditions</p></li>
+<li><p><strong>generator</strong> (<em>Callable</em><em>[</em><em>...</em><em>, </em><em>Array</em><em>]</em>) – result generator acting on a single initial condition</p></li>
+<li><p><strong>*args</strong> (<em>Any</em>) – additional arguments passed unchanged to generator</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="functional.html" class="btn btn-neutral float-left" title="Functional" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rem.html" class="btn btn-neutral float-right" title="Reversibility error" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Ivan Morozov.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

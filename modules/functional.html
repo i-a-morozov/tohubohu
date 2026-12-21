@@ -20,7 +20,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="REM" href="rem.html" />
+    <link rel="next" title="Survival and dynamic aperture" href="scan.html" />
     <link rel="prev" title="&lt;no title&gt;" href="utils.html" /> 
 </head>
 
@@ -74,20 +74,37 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-26.html">Example-27: Accumulated FFT entropy in 2D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-27.html">Example-27: Harmonic spectra and entropy in 4D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-28.html">Example-28: FFT and harmonic entropy in the 2D and 4D Hénon map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-29.html">Example-29: Entropy change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-30.html">Example-30: Spectral distance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-31.html">Example-31: Phase coherence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-32.html">Example-32: Spectral participation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-33.html">Example-33: Linear autocorrelation and Wiener’s theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-34.html">Example-34: Clustering with FFT based indicators</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API:</span></p>
 <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../indicators.html">Choosing a chaos indicator</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Functional</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#tohubohu.functional.fold"><code class="docutils literal notranslate"><span class="pre">fold()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="#tohubohu.functional.fold_list"><code class="docutils literal notranslate"><span class="pre">fold_list()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="#tohubohu.functional.nest"><code class="docutils literal notranslate"><span class="pre">nest()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="#tohubohu.functional.nest_list"><code class="docutils literal notranslate"><span class="pre">nest_list()</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="rem.html">REM</a></li>
-<li class="toctree-l1"><a class="reference internal" href="rem.html#tohubohu.rem.rem"><code class="docutils literal notranslate"><span class="pre">rem()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="scan.html">Survival and dynamic aperture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rem.html">Reversibility error</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ld.html">Lagrangian descriptors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integral.html">Weighted trajectory integrals</a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html">Filter</a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.cosine"><code class="docutils literal notranslate"><span class="pre">cosine()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.exponential"><code class="docutils literal notranslate"><span class="pre">exponential()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.kaiser"><code class="docutils literal notranslate"><span class="pre">kaiser()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequency.html">Fundamental frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fma.html">Frequency map analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gali.html">Generalized alignment index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hsvd.html">Hankel SVD entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fft.html">FFT indicators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonic.html">Harmonic spectrum and entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hurst.html">Hurst exponent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fli.html">Fast Lyapunov indicators</a></li>
 </ul>
 
         </div>
@@ -125,21 +142,21 @@ Output of nest and fold function factories can be composed with regular JAX func
 <dd><p>Create a function that sequentially applies mappings from a given list</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mappings</strong> (Sequence[Callable[[Array, <a href="#id1"><span class="problematic" id="id2">*</span></a>Any], Array]]) – ordered sequence of transformation (identical signature) functions
+<dd class="field-odd"><p><strong>mappings</strong> (<em>Sequence</em><em>[</em><em>Callable</em><em>[</em><em>...</em><em>, </em><em>Array</em><em>]</em><em>]</em>) – ordered sequence of transformation (identical signature) functions
 [R^n x … -&gt; R^n]</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Callable[[Array, *Any], Array]</p>
+<dd class="field-even"><p>Callable[…, Array]</p>
 </dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>All mappings are assumed to have identical signature  f(x, <a href="#id3"><span class="problematic" id="id4">*</span></a>args) and R^n x … -&gt; R^n
+<p>All mappings are assumed to have the same signature <code class="docutils literal notranslate"><span class="pre">f(x,</span> <span class="pre">*args)</span></code> and R^n x … -&gt; R^n
 Fold over a list of mappings is equivalent to the following Python loop:</p>
-<dl class="simple">
-<dt>for f in fs:</dt><dd><p>x = f(x, <a href="#id5"><span class="problematic" id="id6">*</span></a>args)</p>
-</dd>
-</dl>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fs</span><span class="p">:</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+</pre></div>
+</div>
 </div>
 </dd></dl>
 
@@ -150,23 +167,23 @@ Fold over a list of mappings is equivalent to the following Python loop:</p>
 And accumulates intermediate results</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mappings</strong> (Sequence[Callable[[Array, <a href="#id7"><span class="problematic" id="id8">*</span></a>Any], Array]]) – ordered sequence of transformation (identical signature) functions
+<dd class="field-odd"><p><strong>mappings</strong> (<em>Sequence</em><em>[</em><em>Callable</em><em>[</em><em>...</em><em>, </em><em>Array</em><em>]</em><em>]</em>) – ordered sequence of transformation (identical signature) functions
 [R^n x … -&gt; R^n]</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Callable[[Array, *Any], Array]</p>
+<dd class="field-even"><p>Callable[…, Array]</p>
 </dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>All mappings are assumed to have identical signature  f(x, <a href="#id9"><span class="problematic" id="id10">*</span></a>args) and R^n x … -&gt; R^n
+<p>All mappings are assumed to have the same signature <code class="docutils literal notranslate"><span class="pre">f(x,</span> <span class="pre">*args)</span></code> and R^n x … -&gt; R^n
 Fold over a list of mappings is equivalent to the following Python loop:</p>
-<p>xs = []
-for f in fs:</p>
-<blockquote>
-<div><p>x = f(x, <a href="#id11"><span class="problematic" id="id12">*</span></a>args)
-xs.append(x)</p>
-</div></blockquote>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fs</span><span class="p">:</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+    <span class="n">xs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
 </div>
 </dd></dl>
 
@@ -178,21 +195,21 @@ xs.append(x)</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>length</strong> (<em>int</em><em>, </em><em>positive</em>) – number of iterations to perform</p></li>
-<li><p><strong>mapping</strong> (Callable[[Array, <a href="#id13"><span class="problematic" id="id14">*</span></a>Any], Array]) – state transformation mapping
+<li><p><strong>mapping</strong> (<em>Callable</em><em>[</em><em>...</em><em>, </em><em>Array</em><em>]</em>) – state transformation mapping
 R^n x … -&gt; R^n</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Callable[[Array, *Any], Array]</p>
+<dd class="field-even"><p>Callable[…, Array]</p>
 </dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Nest is equivalent to the following Python loop:</p>
-<dl class="simple">
-<dt>for _ in range(n):</dt><dd><p>x = f(x, <a href="#id15"><span class="problematic" id="id16">*</span></a>args)</p>
-</dd>
-</dl>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+</pre></div>
+</div>
 </div>
 </dd></dl>
 
@@ -205,24 +222,24 @@ And accumulates intermediate results</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>length</strong> (<em>int</em><em>, </em><em>positive</em>) – number of iterations to perform</p></li>
-<li><p><strong>mapping</strong> (Callable[[Array, <a href="#id17"><span class="problematic" id="id18">*</span></a>Any], Array]) – state transformation mapping
+<li><p><strong>mapping</strong> (<em>Callable</em><em>[</em><em>...</em><em>, </em><em>Array</em><em>]</em>) – state transformation mapping
 R^n x … -&gt; R^n</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Callable[[Array, *Any], Array]</p>
+<dd class="field-even"><p>Callable[…, Array]</p>
 </dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Initial value is not included in the output, output length is equal to the number of iterations
 Accumulate is equivalent to the following Python loop:</p>
-<p>xs = []
-for _ in range(n):</p>
-<blockquote>
-<div><p>x = f(x, <a href="#id19"><span class="problematic" id="id20">*</span></a>args)
-xs.append(x)</p>
-</div></blockquote>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+    <span class="n">xs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
 </div>
 </dd></dl>
 
@@ -232,7 +249,7 @@ xs.append(x)</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="utils.html" class="btn btn-neutral float-left" title="&lt;no title&gt;" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="rem.html" class="btn btn-neutral float-right" title="REM" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="scan.html" class="btn btn-neutral float-right" title="Survival and dynamic aperture" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

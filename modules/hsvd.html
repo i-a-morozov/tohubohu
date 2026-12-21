@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>&lt;no title&gt; &mdash; tohubohu  documentation</title>
+  <title>Hankel SVD entropy &mdash; tohubohu  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
@@ -17,10 +17,12 @@
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="&lt;no title&gt;" href="fft.html" />
+    <link rel="next" title="FFT indicators" href="fft.html" />
     <link rel="prev" title="&lt;no title&gt;" href="embedding.html" /> 
 </head>
 
@@ -74,20 +76,37 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-26.html">Example-27: Accumulated FFT entropy in 2D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-27.html">Example-27: Harmonic spectra and entropy in 4D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/example-28.html">Example-28: FFT and harmonic entropy in the 2D and 4D Hénon map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-29.html">Example-29: Entropy change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-30.html">Example-30: Spectral distance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-31.html">Example-31: Phase coherence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-32.html">Example-32: Spectral participation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-33.html">Example-33: Linear autocorrelation and Wiener’s theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/example-34.html">Example-34: Clustering with FFT based indicators</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API:</span></p>
-<ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../indicators.html">Choosing a chaos indicator</a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html">Functional</a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.fold"><code class="docutils literal notranslate"><span class="pre">fold()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.fold_list"><code class="docutils literal notranslate"><span class="pre">fold_list()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.nest"><code class="docutils literal notranslate"><span class="pre">nest()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html#tohubohu.functional.nest_list"><code class="docutils literal notranslate"><span class="pre">nest_list()</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="rem.html">REM</a></li>
-<li class="toctree-l1"><a class="reference internal" href="rem.html#tohubohu.rem.rem"><code class="docutils literal notranslate"><span class="pre">rem()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="scan.html">Survival and dynamic aperture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rem.html">Reversibility error</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ld.html">Lagrangian descriptors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integral.html">Weighted trajectory integrals</a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html">Filter</a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.cosine"><code class="docutils literal notranslate"><span class="pre">cosine()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.exponential"><code class="docutils literal notranslate"><span class="pre">exponential()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="filter.html#tohubohu.filter.kaiser"><code class="docutils literal notranslate"><span class="pre">kaiser()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequency.html">Fundamental frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fma.html">Frequency map analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gali.html">Generalized alignment index</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Hankel SVD entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fft.html">FFT indicators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonic.html">Harmonic spectrum and entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hurst.html">Hurst exponent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fli.html">Fast Lyapunov indicators</a></li>
 </ul>
 
         </div>
@@ -104,7 +123,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">&lt;no title&gt;</li>
+      <li class="breadcrumb-item active">Hankel SVD entropy</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/modules/hsvd.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -114,13 +133,41 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  
+  <section id="hankel-svd-entropy">
+<h1>Hankel SVD entropy<a class="headerlink" href="#hankel-svd-entropy" title="Link to this heading"></a></h1>
+<p>The factory tracks n turns and applies the observable to the n mapped
+states. A delay embedding arranges the resulting scalar sequence into
+a matrix with D rows and L columns. For delay d, entry <span class="math notranslate nohighlight">\((i,j)\)</span>
+uses sample <span class="math notranslate nohighlight">\(d(i+j)\)</span>, counting from zero. Choose dimensions
+satisfying <span class="math notranslate nohighlight">\(d(D+L-2)&lt;n\)</span> so every sample lies within the record.</p>
+<p>The entropy uses singular values with a small background b added to
+each value. For <span class="math notranslate nohighlight">\(D\leq L\)</span> and <span class="math notranslate nohighlight">\(D&gt;1\)</span>, the default normalized
+entropy is</p>
+<div class="math notranslate nohighlight">
+\[p_i = \frac{\sigma_i+b}{\sum_j(\sigma_j+b)}, \qquad
+H = -\frac{\sum_i p_i\log_2 p_i}{\log_2 D}.\]</div>
+<p>A few dominant singular values give low entropy. More even contributions
+give higher entropy. Keep the embedding dimensions fixed across the grid.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu</span><span class="w"> </span><span class="kn">import</span> <span class="n">hsvd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tohubohu.hsvd</span><span class="w"> </span><span class="kn">import</span> <span class="n">svd_entropy</span>
+
+<span class="n">estimate</span> <span class="o">=</span> <span class="n">hsvd</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">observable</span><span class="p">,</span> <span class="n">dimension</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">2017</span><span class="p">)</span>
+<span class="n">value</span> <span class="o">=</span> <span class="n">estimate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For an existing sequence, use
+<code class="docutils literal notranslate"><span class="pre">svd_entropy(sequence,</span> <span class="pre">dimension=32,</span> <span class="pre">length=2017)</span></code> with the same
+2048 samples. Set <code class="docutils literal notranslate"><span class="pre">normalize=False</span></code> for entropy in bits. With
+nonzero <code class="docutils literal notranslate"><span class="pre">sigma</span></code>, call the factory result as <code class="docutils literal notranslate"><span class="pre">estimate(x,</span> <span class="pre">key,</span> <span class="pre">*args)</span></code>.
+See the <a class="reference internal" href="../indicators.html"><span class="doc">shared 4D example</span></a> and <a class="reference internal" href="embedding.html"><span class="doc">&lt;no title&gt;</span></a>.</p>
+</section>
+
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="embedding.html" class="btn btn-neutral float-left" title="&lt;no title&gt;" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="fft.html" class="btn btn-neutral float-right" title="&lt;no title&gt;" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="fft.html" class="btn btn-neutral float-right" title="FFT indicators" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

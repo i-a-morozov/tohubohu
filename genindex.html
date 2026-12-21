@@ -71,20 +71,37 @@
 <li class="toctree-l1"><a class="reference internal" href="examples/example-26.html">Example-27: Accumulated FFT entropy in 2D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/example-27.html">Example-27: Harmonic spectra and entropy in 4D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/example-28.html">Example-28: FFT and harmonic entropy in the 2D and 4D Hénon map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/example-29.html">Example-29: Entropy change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/example-30.html">Example-30: Spectral distance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/example-31.html">Example-31: Phase coherence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/example-32.html">Example-32: Spectral participation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/example-33.html">Example-33: Linear autocorrelation and Wiener’s theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/example-34.html">Example-34: Clustering with FFT based indicators</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API:</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="indicators.html">Choosing a chaos indicator</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/functional.html">Functional</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/functional.html#tohubohu.functional.fold"><code class="docutils literal notranslate"><span class="pre">fold()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/functional.html#tohubohu.functional.fold_list"><code class="docutils literal notranslate"><span class="pre">fold_list()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/functional.html#tohubohu.functional.nest"><code class="docutils literal notranslate"><span class="pre">nest()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/functional.html#tohubohu.functional.nest_list"><code class="docutils literal notranslate"><span class="pre">nest_list()</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/rem.html">REM</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/rem.html#tohubohu.rem.rem"><code class="docutils literal notranslate"><span class="pre">rem()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/scan.html">Survival and dynamic aperture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/rem.html">Reversibility error</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/ld.html">Lagrangian descriptors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/integral.html">Weighted trajectory integrals</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/filter.html">Filter</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/filter.html#tohubohu.filter.cosine"><code class="docutils literal notranslate"><span class="pre">cosine()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/filter.html#tohubohu.filter.exponential"><code class="docutils literal notranslate"><span class="pre">exponential()</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/filter.html#tohubohu.filter.kaiser"><code class="docutils literal notranslate"><span class="pre">kaiser()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/frequency.html">Fundamental frequencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/fma.html">Frequency map analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/gali.html">Generalized alignment index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/hsvd.html">Hankel SVD entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/fft.html">FFT indicators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/harmonic.html">Harmonic spectrum and entropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/hurst.html">Hurst exponent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/fli.html">Fast Lyapunov indicators</a></li>
 </ul>
 
         </div>
@@ -117,10 +134,13 @@
  <a href="#C"><strong>C</strong></a>
  | <a href="#E"><strong>E</strong></a>
  | <a href="#F"><strong>F</strong></a>
+ | <a href="#I"><strong>I</strong></a>
  | <a href="#K"><strong>K</strong></a>
  | <a href="#M"><strong>M</strong></a>
  | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
  | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
  | <a href="#T"><strong>T</strong></a>
  
 </div>
@@ -128,6 +148,10 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="modules/filter.html#tohubohu.filter.cosine">cosine() (in module tohubohu.filter)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="modules/scan.html#tohubohu.scan.count">count() (in module tohubohu.scan)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -143,11 +167,21 @@
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/functional.html#tohubohu.functional.fold">fold() (in module tohubohu.functional)</a>
+      <li><a href="modules/scan.html#tohubohu.scan.final">final() (in module tohubohu.scan)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="modules/functional.html#tohubohu.functional.fold">fold() (in module tohubohu.functional)</a>
+</li>
       <li><a href="modules/functional.html#tohubohu.functional.fold_list">fold_list() (in module tohubohu.functional)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="modules/scan.html#tohubohu.scan.iterate">iterate() (in module tohubohu.scan)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -173,6 +207,8 @@
 </li>
         <li><a href="modules/rem.html#module-tohubohu.rem">tohubohu.rem</a>
 </li>
+        <li><a href="modules/scan.html#module-tohubohu.scan">tohubohu.scan</a>
+</li>
       </ul></li>
   </ul></td>
 </tr></table>
@@ -189,10 +225,26 @@
   </ul></td>
 </tr></table>
 
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="modules/scan.html#tohubohu.scan.orbit">orbit() (in module tohubohu.scan)</a>
+</li>
+  </ul></td>
+</tr></table>
+
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="modules/rem.html#tohubohu.rem.rem">rem() (in module tohubohu.rem)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="modules/scan.html#tohubohu.scan.scan">scan() (in module tohubohu.scan)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -221,6 +273,13 @@
 
       <ul>
         <li><a href="modules/rem.html#module-tohubohu.rem">module</a>
+</li>
+      </ul></li>
+      <li>
+    tohubohu.scan
+
+      <ul>
+        <li><a href="modules/scan.html#module-tohubohu.scan">module</a>
 </li>
       </ul></li>
   </ul></td>
